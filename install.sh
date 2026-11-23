@@ -88,6 +88,13 @@ install_config() {
   for file in settings.json statusline.sh CLAUDE.md keybindings.json; do
     link_into_claude "$CONFIG_DIR/$file" "$CLAUDE_DIR/$file"
   done
+  # Link file by file, so other files in these ~/.claude directories stay.
+  local dir
+  for dir in commands hooks references; do
+    for file in "$SCRIPT_DIR/$dir"/*; do
+      link_into_claude "$file" "$CLAUDE_DIR/$dir/$(basename "$file")"
+    done
+  done
   rm -f "$CLAUDE_DIR/commands/disable-caveman.md"
 }
 

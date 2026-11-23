@@ -20,6 +20,9 @@ The checked-out branch is the active setup. `install.sh` symlinks this repo into
 | `config/statusline.sh` | `~/.claude/statusline.sh` (`[update icon |] Model \| Effort \| Ctx \| 5h \| 7d \| Session`) |
 | `config/keybindings.json` | `~/.claude/keybindings.json` |
 | `skills/<name>/` | `~/.claude/skills/<name>` |
+| `commands/*.md` | `~/.claude/commands/` (slash commands) |
+| `hooks/*` | `~/.claude/hooks/` (`skills-used.py`: Stop hook for the `skills-used` footer) |
+| `references/*` | `~/.claude/references/` (`jira-eng.md`: Jira ENG facts for `atlassian:create-jira-ticket`) |
 | `plugins.json` | Marketplaces and plugins, installed with the `claude` CLI |
 | `skills.json` | External skills, installed with `npx skills add` |
 

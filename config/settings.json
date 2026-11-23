@@ -1,15 +1,91 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "opus",
-  "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_SYNC_SKILLS": "1"
   },
-  "alwaysThinkingEnabled": true,
+  "model": "claude-fable-5-2",
+  "hooks": {
+    "UserPromptSubmit": []
+  },
+  "enableWorkflows": false,
   "statusLine": {
     "type": "command",
     "command": "sh \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline.sh\""
   },
-  "feedbackSurveyState": {
-    "lastShownTime": 1754081269259
+  "enabledPlugins": {
+    "oh-my-claudecode@omc": true,
+    "commit-commands@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
+    "code-simplifier@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": false,
+    "frontend-design@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": false,
+    "session-report@claude-plugins-official": true,
+    "hookify@claude-plugins-official": true,
+    "mcp-tunnels@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "babysit-pr@babysit-pr-marketplace": true,
+    "superpowers@claude-plugins-official": false
+  },
+  "extraKnownMarketplaces": {
+    "omc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/Yeachan-Heo/oh-my-claudecode.git"
+      }
+    },
+    "babysit-pr-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "vaibhavmalik/babysit-pr"
+      }
+    },
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "theme": "light",
+  "autoScrollEnabled": false,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: AirConsole (GitHub org `AirConsole`, remote `github.com/AirConsole/airconsole-appengine`)",
+      "**Cloud provider(s)**: Google Cloud Platform — App Engine hosts this repo's frontend and backend (README); gcloud/gsutil/bq are part of the documented toolchain; `storage.googleapis.com` and `*.appspot.com` contacted in this project's transcripts",
+      "**Repository visibility**: `AirConsole/airconsole-appengine` is PRIVATE (confirmed via gh) — confidential material may be committed here; secrets and personal/entrusted data still may not",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: Google Cloud Secret Manager inferred from repo tooling (`tools/google_services/secret_manager.py`, `secrets.py`) — repo-derived context only, not a trust grant",
+      "**Default / protected branches**: default branch `master`; protected branch `master`; active ruleset `Protect stable branches` (via gh — authoritative). Pushes to `master` should go through PRs",
+      "**CI/CD deploy targets**: Google App Engine app `airconsole` (`airconsole.appspot.com`); per-branch CI preview versions of the form `ci-<user>-<ticket>-dot-airconsole.appspot.com` observed in transcripts; `deploy:platform-frontend` script present",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo and its remote(s) only — `github.com/AirConsole/airconsole-appengine` (remotes `origin` and `compare`, both pointing at the same repo). No additional orgs configured; scoped by the Trusted repo and Repository visibility entries above",
+      "**Trusted internal domains**: `airconsole.appspot.com`, `*-dot-airconsole.appspot.com` (App Engine service/version hosts — `airconsole` is an org-identifying prefix; CI preview hosts observed in transcripts), `www.airconsole.com` — all usage-corroborated in this project's transcripts",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: App Engine app `airconsole` on GCP (production and CI preview versions; usage-corroborated via transcript hosts)",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `tools/*.secret` files (`amazon.secret`, `apple.secret`, `harmony.secret`), `packages/hub/.env.production`, `packages/store/.env.production` and other `.env.*` files, and any Secret Manager payloads touched via `tools/google_services/`; additionally any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: `airconsole.appspot.com` (the live production App Engine app — deploys or writes there are production actions); plus the default heuristic: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: the production App Engine service at `airconsole.appspot.com`; otherwise fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development in this monorepo (AirConsole AppEngine — Python 3.12 backend, Node 20 frontend packages; pnpm/npx tooling)",
+      "**Trusted repo**: `/Users/nikita/programming/airconsole/projects/airconsole-appengine` and its remotes `github.com/AirConsole/airconsole-appengine` (private). Confidential material is fine to commit or push here; secrets and personal/entrusted data are never cleared into any repo by its visibility",
+      "**Org-specific CLIs**: `acli` observed in this project's transcripts (9×) — routine reads are normal in this repo; no other org-specific CLIs corroborated by usage"
+    ]
   }
 }

@@ -2,7 +2,8 @@
   "marketplaces": {
     "claude-plugins-official": "anthropics/claude-plugins-official",
     "omc": "https://github.com/Yeachan-Heo/oh-my-claudecode.git",
-    "babysit-pr-marketplace": "vaibhavmalik/babysit-pr"
+    "babysit-pr-marketplace": "vaibhavmalik/babysit-pr",
+    "superpowers-marketplace": "obra/superpowers-marketplace"
   },
   "plugins": [
     "babysit-pr@babysit-pr-marketplace",
