@@ -19,6 +19,7 @@ The checked-out branch is the active setup. `install.sh` symlinks this repo into
 | `config/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `config/statusline.sh` | `~/.claude/statusline.sh` (`[update icon |] Model \| Effort \| Ctx \| 5h \| 7d \| Session`) |
 | `config/keybindings.json` | `~/.claude/keybindings.json` |
+| `config/themes/<name>.json` | Copied to `~/.claude/themes/` (custom themes for `/theme`, e.g. Zed Dark) |
 | `skills/<name>/` | `~/.claude/skills/<name>` |
 | `plugins.json` | Marketplaces and plugins, installed with the `claude` CLI |
 | `skills.json` | External skills, installed with `npx skills add` |

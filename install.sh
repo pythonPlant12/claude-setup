@@ -91,6 +91,23 @@ install_config() {
   rm -f "$CLAUDE_DIR/commands/disable-caveman.md"
 }
 
+# Custom themes from config/themes, selectable with /theme (stored as "custom:<name>").
+# Copied, not linked: /theme saves a theme with an atomic rewrite, which would
+# replace a symlink. An existing file with other content is backed up first.
+install_themes() {
+  log "Installing Claude Code themes"
+  local theme target
+  mkdir -p "$CLAUDE_DIR/themes"
+  for theme in "$CONFIG_DIR"/themes/*.json; do
+    target="$CLAUDE_DIR/themes/$(basename "$theme")"
+    if [[ -e "$target" || -L "$target" ]] && ! cmp -s "$theme" "$target"; then
+      mkdir -p "$BACKUP_DIR/themes"
+      mv "$target" "$BACKUP_DIR/themes/"
+    fi
+    cp "$theme" "$target"
+  done
+}
+
 install_skills() {
   log "Linking Claude Code skills"
   local skill
@@ -235,6 +252,7 @@ log "Claude setup branch: $(git -C "$SCRIPT_DIR" branch --show-current 2>/dev/nu
 ensure_homebrew
 install_claude
 install_config
+install_themes
 install_skills
 install_external_skills
 install_plugins
